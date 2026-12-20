@@ -1,0 +1,28 @@
+{
+  "image": "ghcr.io/modularnost/metrics-module@sha256:825f05412a7fb3049a0f5d7ee5d484f5c66804eaef1f163cdd2d76521d8d9035",
+  "kind": "swarm_service",
+  "manifest": {
+    "contract": 4,
+    "name": "metrics",
+    "version": "0.4.1",
+    "contributions": [
+      {
+        "slot": "nav",
+        "title": "Metrics",
+        "path": "/",
+        "role": "viewer"
+      },
+      {
+        "slot": "service.tab",
+        "title": "Metrics",
+        "path": "/service",
+        "role": "viewer"
+      }
+    ],
+    "permissions": {
+      "required": [
+        "stats:read"
+      ]
+    }
+  }
+}

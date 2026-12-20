@@ -36,16 +36,22 @@
       "additionalProperties": false,
       "required": ["contract"],
       "properties": {
-        "contract": { "type": "integer", "minimum": 1 },
+        "contract": { "type": "integer", "const": 4 },
         "min_panel_version": { "$ref": "#/$defs/semver" }
       }
+    },
+    "grant_list": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*(:[a-z][a-z0-9_-]*)+$" }
     },
     "module": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "summary", "maintainer", "source_url", "requires", "permissions", "install"],
+      "required": ["id", "name", "title", "summary", "maintainer", "source_url", "requires", "permissions", "install"],
       "properties": {
-        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$", "maxLength": 63 },
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 63 },
+        "name": { "$ref": "#/$defs/text" },
         "title": { "$ref": "#/$defs/text" },
         "summary": { "$ref": "#/$defs/text" },
         "maintainer": { "$ref": "#/$defs/text" },
@@ -54,9 +60,13 @@
         "screenshots": { "type": "array", "items": { "$ref": "#/$defs/screenshot" } },
         "requires": { "$ref": "#/$defs/requirements" },
         "permissions": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z][a-z0-9_-]*$" }
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "optional"],
+          "properties": {
+            "required": { "$ref": "#/$defs/grant_list" },
+            "optional": { "$ref": "#/$defs/grant_list" }
+          }
         },
         "install": {
           "oneOf": [

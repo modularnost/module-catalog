@@ -3,37 +3,45 @@
   "modules": [
     {
       "id": "builder",
+      "name": "builder",
       "title": "Builder",
       "summary": "Build and deploy applications from Git repositories with BuildKit.",
       "maintainer": "Modularnost",
       "source_url": "https://github.com/modularnost/builder_module",
       "docs_url": "https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog",
       "requires": {
-        "contract": 3,
+        "contract": 4,
         "min_panel_version": "0.11.0"
       },
-      "permissions": ["service:read", "service:create"],
+      "permissions": {
+        "required": ["service:read", "service:create", "service:image:update"],
+        "optional": []
+      },
       "install": {
         "kind": "swarm_stack",
         "version": "0.1.0",
-        "image": "ghcr.io/modularnost/builder-module@sha256:a8ee6e755b892cbf8edfb82855980151ef7bacdd5c174e47ccc37ad5034cce9c"
+        "image": "ghcr.io/modularnost/builder-module@sha256:f718e8bbed1b962585084dd0852ea96bbdcf2b8b9440f5db883ead841a747b4a"
       }
     },
     {
       "id": "metrics",
+      "name": "metrics",
       "title": "Metrics",
       "summary": "Historical CPU, memory, network, and disk I/O for Swarm services.",
       "maintainer": "Modularnost",
       "source_url": "https://github.com/modularnost/metrics_module",
       "docs_url": "https://github.com/modularnost/metrics_module#readme",
       "requires": {
-        "contract": 3
+        "contract": 4
       },
-      "permissions": ["stats:read"],
+      "permissions": {
+        "required": ["stats:read"],
+        "optional": []
+      },
       "install": {
         "kind": "swarm_service",
-        "version": "0.4.0",
-        "image": "ghcr.io/modularnost/metrics-module@sha256:5ad2ee64fa1c76ac720162f914d16e595b23053ede126d39ac2e27c21a189c61",
+        "version": "0.4.1",
+        "image": "ghcr.io/modularnost/metrics-module@sha256:825f05412a7fb3049a0f5d7ee5d484f5c66804eaef1f163cdd2d76521d8d9035",
         "data_volume": {
           "mount_path": "/data"
         }
