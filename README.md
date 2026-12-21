@@ -2,26 +2,28 @@
 
 A curated catalog of modules for the [Modularnost](https://github.com/modularnost/panel)
 Docker Swarm panel. [`catalog.json`](catalog.json) uses schema version 1 and
-lists one approved version per installable module.
+lists one version per installable module.
 
-| Module | What it does | Permissions | Installation |
+| Module | What it does | Required permissions | Installation |
 | --- | --- | --- | --- |
-| [Builder](https://github.com/modularnost/builder_module) | Builds and deploys applications from Git repositories | `service:read`, `service:create` | [Catalog setup](https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog) |
+| [Builder](https://github.com/modularnost/builder_module) | Builds and deploys applications from Git repositories | `service:read`, `service:create`, `service:image:update` | [Catalog setup](https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog) |
 | [Metrics](https://github.com/modularnost/metrics_module) | Stores historical CPU, memory, network, and disk I/O for Swarm services | `stats:read` | [Installation guide](https://github.com/modularnost/metrics_module#install) |
 
-Catalog-based installation requires panel integration. To install Metrics now,
-follow its guide and use the image digest from `catalog.json` in the command.
-
-The Metrics entry pins a public multi-platform image built from the contract 3
-source. The image reports version `0.4.0` in its manifest. The catalog pins its
-digest because this build was published through the rolling `edge` channel.
+This catalog requires Panel 0.14.0 or later and Module Contract 4.
+Panel 0.13.x and earlier cannot load it. Keep compatible module images pinned
+until you [upgrade the panel](https://github.com/modularnost/panel/blob/main/docs/contract-4-cutover.md).
 
 ## Catalog format
 
 The [JSON Schema](catalog.schema.json) defines the required fields and allowed
-values. Keep a module's ID stable and match its Swarm module name.
-`requires.contract` is the module protocol version. An optional
-`requires.min_panel_version` records a minimum panel version.
+values. The stable `id` is the Swarm `panel.module` label. Use a lowercase
+letter followed by up to 62 lowercase letters, digits or hyphens. Copy `name`
+exactly from the manifest. The catalog card uses `title`.
+
+Set `requires.contract` to 4. Use `requires.min_panel_version` for an additional
+version constraint. Supply both `permissions.required` and `permissions.optional`
+as arrays, including empty lists. A permission can appear only once. Installation
+grants required permissions. Administrators can enable optional ones later.
 
 - `swarm_service` supplies a version and a digest-pinned public image. The
   internal port defaults to `8080`. When a data volume is declared, the panel
@@ -63,9 +65,16 @@ version, contract, and permissions match the image's `/manifest`. Include any
 required storage or manual setup. Optional screenshots belong in
 `screenshots/<id>/` and each needs descriptive alt text.
 
-Run the same validation as CI:
+For each managed entry, save `fixtures/<id>.json` with the exact `image` and
+`kind` from `install` and the complete JSON response from the pinned image's
+`GET /manifest` under `manifest`. See [Metrics](fixtures/metrics.json).
+CI compares the saved response offline. Verify the image is publicly pullable
+and refresh the fixture when changing the digest.
+
+Run the same checks as CI
 
 ```sh
 python -m pip install jsonschema==4.26.0
 python validate.py
+python -m unittest
 ```

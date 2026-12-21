@@ -1,0 +1,24 @@
+{
+  "image": "ghcr.io/modularnost/builder-module@sha256:8a594d13a747c948df5dc471065eee3cfd81e0667294016efa82a7625d2b6037",
+  "kind": "swarm_stack",
+  "manifest": {
+    "contract": 4,
+    "name": "builder",
+    "version": "0.2.0",
+    "contributions": [
+      {
+        "slot": "nav",
+        "title": "Builder",
+        "path": "/",
+        "role": "admin"
+      }
+    ],
+    "permissions": {
+      "required": [
+        "service:read",
+        "service:create",
+        "service:image:update"
+      ]
+    }
+  }
+}
