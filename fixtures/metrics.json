@@ -1,10 +1,10 @@
 {
-  "image": "ghcr.io/modularnost/metrics-module@sha256:825f05412a7fb3049a0f5d7ee5d484f5c66804eaef1f163cdd2d76521d8d9035",
+  "image": "ghcr.io/modularnost/metrics-module@sha256:8ffa60fd91fe6c8e065d4d23031caa7e627c1563543280ce5a1ca4c9b95dba95",
   "kind": "swarm_service",
   "manifest": {
     "contract": 4,
     "name": "metrics",
-    "version": "0.4.1",
+    "version": "0.5.0",
     "contributions": [
       {
         "slot": "nav",

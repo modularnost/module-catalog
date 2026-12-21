@@ -11,7 +11,7 @@
       "docs_url": "https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog",
       "requires": {
         "contract": 4,
-        "min_panel_version": "0.11.0"
+        "min_panel_version": "0.14.0"
       },
       "permissions": {
         "required": ["service:read", "service:create", "service:image:update"],
@@ -19,8 +19,8 @@
       },
       "install": {
         "kind": "swarm_stack",
-        "version": "0.1.0",
-        "image": "ghcr.io/modularnost/builder-module@sha256:f718e8bbed1b962585084dd0852ea96bbdcf2b8b9440f5db883ead841a747b4a"
+        "version": "0.2.0",
+        "image": "ghcr.io/modularnost/builder-module@sha256:132968aa04e9a09421b648a008a8bda30ca5c1dc8936fdbea9676a4c29496f37"
       }
     },
     {
@@ -32,7 +32,8 @@
       "source_url": "https://github.com/modularnost/metrics_module",
       "docs_url": "https://github.com/modularnost/metrics_module#readme",
       "requires": {
-        "contract": 4
+        "contract": 4,
+        "min_panel_version": "0.14.0"
       },
       "permissions": {
         "required": ["stats:read"],
@@ -40,8 +41,8 @@
       },
       "install": {
         "kind": "swarm_service",
-        "version": "0.4.1",
-        "image": "ghcr.io/modularnost/metrics-module@sha256:825f05412a7fb3049a0f5d7ee5d484f5c66804eaef1f163cdd2d76521d8d9035",
+        "version": "0.5.0",
+        "image": "ghcr.io/modularnost/metrics-module@sha256:8ffa60fd91fe6c8e065d4d23031caa7e627c1563543280ce5a1ca4c9b95dba95",
         "data_volume": {
           "mount_path": "/data"
         }
