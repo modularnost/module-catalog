@@ -9,9 +9,9 @@ lists one version per installable module.
 | [Builder](https://github.com/modularnost/builder_module) | Builds and deploys applications from Git repositories | `service:read`, `service:create`, `service:image:update` | [Catalog setup](https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog) |
 | [Metrics](https://github.com/modularnost/metrics_module) | Stores historical CPU, memory, network, and disk I/O for Swarm services | `stats:read` | [Installation guide](https://github.com/modularnost/metrics_module#install) |
 
-This branch stages Contract 4. The digests identify local Linux amd64 candidates.
-Before merging, publish and verify the release images in GHCR, then update both
-the catalog and the fixtures with the published digests.
+This catalog requires Panel 0.14.0 or later and Module Contract 4.
+Panel 0.13.x and earlier cannot load it. Keep compatible module images pinned
+until you [upgrade the panel](https://github.com/modularnost/panel/blob/main/docs/contract-4-cutover.md).
 
 ## Catalog format
 

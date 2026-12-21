@@ -1,5 +1,5 @@
 {
-  "image": "ghcr.io/modularnost/builder-module@sha256:132968aa04e9a09421b648a008a8bda30ca5c1dc8936fdbea9676a4c29496f37",
+  "image": "ghcr.io/modularnost/builder-module@sha256:8a594d13a747c948df5dc471065eee3cfd81e0667294016efa82a7625d2b6037",
   "kind": "swarm_stack",
   "manifest": {
     "contract": 4,
