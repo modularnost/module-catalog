@@ -47,6 +47,35 @@
           "mount_path": "/data"
         }
       }
+    },
+    {
+      "id": "notifications",
+      "name": "notifications",
+      "title": "Notifications",
+      "summary": "Route panel and module events to Telegram, Discord, SMTP and HTTPS webhooks.",
+      "maintainer": "Modularnost",
+      "source_url": "https://github.com/modularnost/notifications_module",
+      "docs_url": "https://github.com/modularnost/notifications_module#install-from-the-catalog",
+      "requires": {
+        "contract": 4,
+        "min_panel_version": "0.15.0"
+      },
+      "permissions": {
+        "required": [
+          "event:read"
+        ],
+        "optional": [
+          "service:read"
+        ]
+      },
+      "install": {
+        "kind": "swarm_service",
+        "version": "0.1.0",
+        "image": "ghcr.io/modularnost/notifications-module@sha256:8e8afd6aaf738af8faf290efe300fc960c1fa10cd5df303f9efac4e6084792e4",
+        "data_volume": {
+          "mount_path": "/data"
+        }
+      }
     }
   ]
 }

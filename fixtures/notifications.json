@@ -1,0 +1,25 @@
+{
+  "image": "ghcr.io/modularnost/notifications-module@sha256:8e8afd6aaf738af8faf290efe300fc960c1fa10cd5df303f9efac4e6084792e4",
+  "kind": "swarm_service",
+  "manifest": {
+    "contract": 4,
+    "name": "notifications",
+    "version": "0.1.0",
+    "permissions": {
+      "required": [
+        "event:read"
+      ],
+      "optional": [
+        "service:read"
+      ]
+    },
+    "contributions": [
+      {
+        "slot": "nav",
+        "title": "Notifications",
+        "path": "/",
+        "role": "admin"
+      }
+    ]
+  }
+}

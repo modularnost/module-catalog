@@ -8,6 +8,7 @@ lists one version per installable module.
 | --- | --- | --- | --- |
 | [Builder](https://github.com/modularnost/builder_module) | Builds and deploys applications from Git repositories | `service:read`, `service:create`, `service:image:update` | [Catalog setup](https://github.com/modularnost/panel/blob/main/docs/catalog.md#install-builder-from-the-catalog) |
 | [Metrics](https://github.com/modularnost/metrics_module) | Stores historical CPU, memory, network, and disk I/O for Swarm services | `stats:read` | [Installation guide](https://github.com/modularnost/metrics_module#install) |
+| [Notifications](https://github.com/modularnost/notifications_module) | Routes events to Telegram, Discord, SMTP and HTTPS webhooks on Panel 0.15.0 or newer | `event:read`, optional `service:read` | [Installation guide](https://github.com/modularnost/notifications_module#install-from-the-catalog) |
 
 This catalog requires Panel 0.14.0 or later and Module Contract 4.
 Panel 0.13.x and earlier cannot load it. Keep compatible module images pinned
